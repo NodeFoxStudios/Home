@@ -9,6 +9,9 @@ $       Miscellaneous   $
 */
 
 export var CText = [
+    `Beta v2.98 - 12/30/2026`,
+    `$ Studio update (Yes, just a studio update)/~`,
+    `$ Ourple/~`,
     `Beta v2.46 - 01/13/2026`,
     `> MASS OVERHAUL:/~`,
     `$ Updated the ZS Changelog/~`,

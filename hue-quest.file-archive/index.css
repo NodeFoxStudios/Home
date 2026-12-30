@@ -1,0 +1,46 @@
+body {
+    background: black;
+    overflow: hidden;
+}
+#background {
+    position: absolute;
+    top: 0vh;
+    left: 0vw;
+    width: 100vw;
+    height: 100vh;
+    background: image-set("../assets/images/HueQuestBanner.png") #111111;
+    background-position: center;
+    background-size: 20%;
+}
+#dim {
+    position: absolute;
+    top: 0vh;
+    left: 0vw;
+    margin-top: 0vh;
+    width: 100vw;
+    height: 100vh;
+    background: #000000dd;
+}
+#Archives {
+    position: absolute;
+    top: 0vh;
+    left: 0vw;
+    width: 100vw;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: grid;
+    grid-auto-rows: 4vh;
+}
+#Archives a {
+    color: #5050ff;
+    width: 100vw;
+    text-decoration: underline;
+    height: 3vh;
+    align-content: center;
+    padding: 5px;
+    text-indent: 0.25vw;
+}
+#Archives a:hover {
+    cursor: pointer;
+}

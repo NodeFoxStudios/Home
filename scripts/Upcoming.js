@@ -139,7 +139,7 @@ function countdownTimer(){
     if(currentTime > ProjectDate) {
         eventTimer.innerHTML = "Hue Quest is out now on PC platforms at: <a style='color: #FF5555; text-shadow: 0px 5px 10px #FF5555;' href='https://store.steampowered.com/app/4149900/Hue_Quest/'>store.steampowered.com/app/4149900/Hue_Quest/</a>";
         eventTimer.style.fontFamily = "monospace";
-        eventTimer.style.fontSize = "3vw";
+        eventTimer.style.fontSize = "2.5vw";
         eventTimer.style.textWrap = "wrap";
         eventTimer.style.width = "90vw";
         eventTimer.style.color = "#FFFFFF";
@@ -156,8 +156,7 @@ function countdownTimer(){
     }
 }
 
-homeButton.addEventListener("click",
-function() {
+homeButton.addEventListener("click", function() {
     if(homeButton.innerHTML == "← Back") {
         // url = "../Upcoming/";
         // window.history.replaceState(null, document.title, url);
@@ -177,67 +176,56 @@ function() {
         location.replace("../index.html");
     }
 })
-homeButton.addEventListener("mouseover",
-function() {
+homeButton.addEventListener("mouseover", function() {
     homeButton.style.cursor = "pointer";
     homeButton.style.background = "white";
     homeButton.style.color = "black";
 })
-homeButton.addEventListener("mouseout",
-function() {
+homeButton.addEventListener("mouseout", function() {
     homeButton.style.cursor = "default";
     homeButton.style.background = "transparent";
     homeButton.style.color = "white";
 })
 
-PN.addEventListener("click",
-function() {
+PN.addEventListener("click", function() {
     eventTimer.style.display = "inline";
     MainWrapper.style.display = "none";
     bgImg.style.display = "none";
     homeButton.innerHTML = "← Back";
 
-    if(PN.parentElement.id == "HQB") {
-        // url = "../Upcoming/Hue-Quest";
-        // window.history.replaceState(null, document.title, url);
+    // url = "../Upcoming/Hue-Quest";
+    // window.history.replaceState(null, document.title, url);
 
-        ProjectName = "Hue Quest";
-        ProjectDate = HueQuestDate;
+    ProjectName = "Hue Quest";
+    ProjectDate = HueQuestDate;
 
-        HueQuest.style.display = "inline";
-        
-        HQbg.style.width = `${100}vw`;
+    HueQuest.style.display = "inline";
+    
+    HQbg.style.width = `${100}vw`;
 
-        let displaytimer = 0;
-        const displayInterval = setInterval(displayInt, 1);
+    let displaytimer = 0;
+    const displayInterval = setInterval(displayInt, 1);
 
-        function displayInt() {
-            displaytimer++;
+    function displayInt() {
+        displaytimer++;
 
-            if(displaytimer > 1) {
-                bgImg.style.opacity = 0;
-                HQbg.style.opacity = 0.25;
-                clearInterval(displayInterval);
-            }
+        if(displaytimer > 1) {
+            bgImg.style.opacity = 0;
+            HQbg.style.opacity = 0.25;
+            clearInterval(displayInterval);
         }
     }
 })
-PN.addEventListener("mouseover",
-function() {
+PN.addEventListener("mouseover", function() {
     bgImg.style.opacity = 0;
     
-    if(PN.parentElement.id == "HQB") {
-        PN.style.cursor = "pointer";
-        PN.style.borderBottom = "1px solid #ffffff";
-        HQbg.style.opacity = 0.25;
-    }
+    PN.style.cursor = "pointer";
+    PN.style.textDecoration = "underline";
+    HQbg.style.opacity = 0.25;
 })
-PN.addEventListener("mouseout",
-function() {
+PN.addEventListener("mouseout", function() {
     bgImg.style.opacity = 0.25;
     
-    if(PN.parentElement.id == "HQB") {
-        PN.style.borderBottom = "none";
-        HQbg.style.opacity = 0;
-    }
+    PN.style.textDecoration = "none";
+    HQbg.style.opacity = 0;
 })

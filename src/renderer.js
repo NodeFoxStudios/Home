@@ -28,7 +28,7 @@ css3dRenderer1.setSize(window.innerWidth, window.innerHeight);
 document.getElementById("bgcssContainer1").appendChild(css3dRenderer1.domElement);
 
 const spheregeometry = new THREE.SphereGeometry(100, 100, 0, 0)
-const spherematerial = new THREE.MeshBasicMaterial({color:0xFF0000, wireframe: true});
+const spherematerial = new THREE.MeshBasicMaterial({color:0x482D71, wireframe: true});
 const sphere = new THREE.Mesh(spheregeometry, spherematerial);
 sphere.scale.set(5, 5, 5);
 

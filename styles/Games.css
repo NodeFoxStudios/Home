@@ -1,0 +1,228 @@
+body {
+    background: #2a1a42;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    overflow: hidden;
+}
+#MainWrapper {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+#homeButton {
+    position: absolute;
+    bottom: -0.5vw;
+    left: 0.5vw;
+    color: #ffffff;
+    border-radius: 10px;
+    font-size: 1vw;
+    padding: 10px;
+    border: 2px solid #ffffff;
+    font-family: Times;
+    z-index: 3;
+}
+#bgcssContainer, #bgcssContainer1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  z-index: 2;
+  pointer-events: none;
+}
+#bgcss, #bgcss1 {
+    position: absolute;
+    width: 50vw;
+    height: 50vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    image-rendering: pixelated;
+}
+#backwallText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffffff;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 3vw;
+}
+#backwallBackground {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75vw;
+    height: 50vh;
+    background: #ffffff10;
+}
+#gamesBackground {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75vw;
+    height: 50vh;
+    background: #ffffff10;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: repeat(3, 15vw);
+    align-content: center;
+    justify-content: center;
+}
+#gamesBackground p:hover {
+    cursor: pointer;
+}
+#gameObject {
+    margin-left: 1.25vw;
+}
+#gameBackground {
+    background: #ff00ff10;
+    border: 1px solid #ffffff;
+    width: 12.5vw;
+    height: 30vh;
+    align-content: center;
+}
+#gameTitle {
+    font-weight: bold;
+}
+#gameTitle, #gameSubTitle, #gameGenre {
+    margin-top: -1.5vh;
+    font-family: monospace;
+    text-wrap: nowrap;
+}
+#gameImg {
+    margin-left: 50%;
+    transform: translateX(-50%);
+    width: 10vw;
+}
+#gameTitle, #gameSubTitle, #gameGenre {
+    font-size: 0.8vw;
+}
+#gameSubTitle, #gameGenre {
+    color: #888888;
+}
+#gameTitle {
+    color: #ffffff;
+}
+#windowsPlatform, .windows {
+    width: 1vw;
+}
+#userPrompt {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #333333;
+    border: 5px solid #222222;
+    color: #ffffff;
+    width: 40vw;
+    height: 25vh;
+    z-index: 3;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 1.5vw;
+    border-radius: 10px;
+    text-align: center;
+    display: none;
+    transform-origin: bottom;
+
+    animation: openWindow;
+    animation-duration: 0.25s;
+    animation-timing-function: ease-in-out;
+}
+@keyframes openWindow {
+    from{transform: translate(-50%, -50%) scale(0);}
+    to{transform: translate(-50%, -50%) scale(1);}
+}
+#userPrompt p:nth-of-type(0), #userPrompt p:nth-of-type(1) {
+    margin-top: 1vh;
+}
+#userPrompt p:nth-of-type(2) {
+    position: absolute;
+    bottom: -1vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35vw;
+    height: 4vh;
+    border-radius: 5px;
+    outline: none;
+    font-size: 1.3vw;
+    background: white;
+    color: black;
+}
+#userPrompt p:nth-of-type(2):hover {
+    cursor: pointer;
+}
+#userPrompt p:nth-of-type(2):empty::before {
+    color: grey;
+    content: attr(data-content);
+}
+#InstructionWrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: #333333;
+    border: 5px solid #222222;
+    color: #ffffff;
+    width: 40vw;
+    height: 50vh;
+    z-index: 3;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 2vw;
+    border-radius: 10px;
+    text-align: center;
+    transform-origin: bottom;
+
+    animation: openWindow;
+    animation-duration: 0.25s;
+    animation-delay: 0.5s;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: forwards;
+}
+#InstructionWrapper li {
+    position: relative;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    margin-top: 4vh;
+    background: #333333;
+    list-style: none;
+    background: #222222;
+    padding: 5px;
+    width: 35vw;
+    border-radius: 10px;
+    border: 2px solid #ffffff;
+}
+#IWBackground {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
+}
+#closeIWB {
+    position: relative;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    margin-top: 2.5vw;
+    text-transform: uppercase;
+    border: 2.5px solid #555555;
+    background: #777777;
+    padding: 5px;
+    width: 15vw;
+}
+::-webkit-scrollbar {
+    background: rgb(15, 15, 15);
+}
+::-webkit-scrollbar-thumb {
+    background: rgb(25, 25, 25);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgb(20, 20, 20);
+    cursor: pointer;
+}

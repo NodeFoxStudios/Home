@@ -3,35 +3,41 @@ import {CNum, CText} from "./ChangelogElems.js";
 var url = "../";
 window.history.replaceState(null, document.title, url);
 
-var CWrapper = document.getElementById("CWrapper");
+var doc = {
+    e: document,
+    create(i) {return this.e.createElement(i)},
+    id(i) {return this.e.getElementById(i)},
+}
 
-var LinksWrapper = document.getElementById("LinksWrapper");
-var OSMPanelB = document.getElementById("OSMPanelB");
+var CWrapper = doc.id("CWrapper");
 
-var ZSChangelog = document.getElementById("ZSChangelog");
-var CChangelogB = document.getElementById("CChangelogB");
+var LinksWrapper = doc.id("LinksWrapper");
+var OSMPanelB = doc.id("OSMPanelB");
 
-var DockButtons = document.getElementById("DockButtons");
-var VisualDocks = document.getElementById("VisualDocks");
+var ZSChangelog = doc.id("ZSChangelog");
+var CChangelogB = doc.id("CChangelogB");
 
-var TwitterB = document.getElementById("TwitterB");
-var YTB = document.getElementById("YTB");
-var TwitchB = document.getElementById("TwitchB");
-var DiscordB = document.getElementById("DiscordB");
+var DockButtons = doc.id("DockButtons");
+var VisualDocks = doc.id("VisualDocks");
 
-var pagesWrapper = document.getElementById("pagesWrapper");
+var TwitterB = doc.id("TwitterB");
+var YTB = doc.id("YTB");
+var TwitchB = doc.id("TwitchB");
+var DiscordB = doc.id("DiscordB");
+
+var pagesWrapper = doc.id("pagesWrapper");
 var PWChildren = pagesWrapper.childNodes;
 
 var PageContent = [
     "Upcoming",
-    "Project Dashboard",
-    "Game Dashboard",
+    "Projects",
+    "Games",
     "About Us",
     "",
 ];
 
 for(let i = 0; i < 3; i++) {
-    var PageSep = document.createElement("span");
+    var PageSep = doc.create("span");
     var Page = PageSep.cloneNode();
 
     PageSep.id = "PageSlash" + [i+1];
@@ -45,8 +51,8 @@ for(let i = 0; i < 3; i++) {
     pagesWrapper.appendChild(Page);
 }
 
-var dockSwitcher = document.getElementById("dockSwitcher");
-var pageSwitcher = document.getElementById("pageSwitcher");
+var dockSwitcher = doc.id("dockSwitcher");
+var pageSwitcher = doc.id("pageSwitcher");
 
 var LWStatus = localStorage.getItem("LWStatus");
 var ZSCStatus = localStorage.getItem("ZSCStatus");
@@ -126,8 +132,7 @@ if(ZSCStatus == "Closed") {
     CChangelogB.textContent = "< Open Changelog >";
 }
 
-pageSwitcher.addEventListener("click",
-function() {
+pageSwitcher.addEventListener("click", function() {
     // url = "../Docks";
     // window.history.replaceState(null, document.title, url);
 
@@ -142,23 +147,20 @@ function() {
     DockButtons.style.display = "inline";
     VisualDocks.style.display = "inline";
 })
-pageSwitcher.addEventListener("mouseover",
-function() {
+pageSwitcher.addEventListener("mouseover", function() {
     pageSwitcher.style.opacity = "1";
     pageSwitcher.style.border = "1px solid rgb(0, 255, 255)";
     pageSwitcher.style.background = "none";
     pageSwitcher.style.cursor = "pointer";
 })
-pageSwitcher.addEventListener("mouseout",
-function() {
+pageSwitcher.addEventListener("mouseout", function() {
     pageSwitcher.style.opacity = "0.5";
     pageSwitcher.style.border = "none";
     pageSwitcher.style.background = "rgb(15, 15, 15)";
     pageSwitcher.style.cursor = "default";
 })
 
-dockSwitcher.addEventListener("click",
-function() {
+dockSwitcher.addEventListener("click", function() {
     // url = "../Pages";
     // window.history.replaceState(null, document.title, url);
     
@@ -173,14 +175,12 @@ function() {
     DockButtons.style.display = "none";
     VisualDocks.style.display = "none";
 })
-dockSwitcher.addEventListener("mouseover",
-function() {
+dockSwitcher.addEventListener("mouseover", function() {
     dockSwitcher.style.opacity = "1";
     dockSwitcher.style.cursor = "pointer";
     dockSwitcher.style.textDecoration = "underline";
 })
-dockSwitcher.addEventListener("mouseout",
-function() {
+dockSwitcher.addEventListener("mouseout", function() {
     dockSwitcher.style.opacity = "0.5";
     dockSwitcher.style.cursor = "default";
     dockSwitcher.style.textDecoration = "none";
@@ -188,36 +188,27 @@ function() {
 
 PWChildren.forEach(page => {
     if(page.id == "Page1") {
-        page.addEventListener("click",
-        function() {
+        page.addEventListener("click", function() {
             location.replace("../Upcoming.html");
         })
     }
     if(page.id == "Page2") {
-        page.addEventListener("click",
-        function() {    
-            location.replace("../Project-Dashboard.html");
+        page.addEventListener("click", function() {    
+            location.replace("../Projects.html");
         })
     }
     if(page.id == "Page3") {
-        page.addEventListener("click",
-        function() {
-            location.replace("../Game-Dashboard.html");
+        page.addEventListener("click", function() {
+            location.replace("../Games.html");
         })
     }
-    if(page.id == "Page1" ||
-    page.id == "Page2" ||
-    page.id == "Page3"||
-    page.id == "Page4" ||
-    page.id == "Page5") {
-        page.addEventListener("mouseover",
-        function() {
+    if(page.id == "Page1" || page.id == "Page2" || page.id == "Page3"|| page.id == "Page4" || page.id == "Page5") {
+        page.addEventListener("mouseover", function() {
             page.style.opacity = "1";
             page.style.textDecoration = "underline";
             page.style.cursor = "pointer";
         })
-        page.addEventListener("mouseout",
-        function() {
+        page.addEventListener("mouseout", function() {
             page.style.opacity = "0.5";
             page.style.textDecoration = "none";
             page.style.cursor = "default";
@@ -225,8 +216,7 @@ PWChildren.forEach(page => {
     }
 })
 
-OSMPanelB.addEventListener("click",
-function() {
+OSMPanelB.addEventListener("click", function() {
     if(LinksWrapper.style.bottom == `${-50.7}vh`) {
         LinksWrapper.style.bottom = `${0}vh`;
         OSMPanelB.style.color = "#ff0000";
@@ -243,8 +233,7 @@ function() {
         localStorage.setItem("LWStatus", "Closed");
     }
 })
-OSMPanelB.addEventListener("mouseover",
-function() {
+OSMPanelB.addEventListener("mouseover", function() {
     OSMPanelB.style.opacity = "1";
     OSMPanelB.style.background = "none";
     OSMPanelB.style.cursor = "pointer";
@@ -255,15 +244,13 @@ function() {
         OSMPanelB.style.border = "1px solid #ff0000";
     }
 })
-OSMPanelB.addEventListener("mouseout",
-function() {
+OSMPanelB.addEventListener("mouseout", function() {
     OSMPanelB.style.opacity = "0.5";
     OSMPanelB.style.border = "none";
     OSMPanelB.style.background = "rgb(15, 15, 15)";
 })
 
-CChangelogB.addEventListener("click",
-function() {
+CChangelogB.addEventListener("click", function() {
     if(ZSChangelog.style.right == `${0}vw`) {
         ZSChangelog.style.right = `${-23.9}vw`;
         CChangelogB.style.color = "#00ff00";
@@ -280,8 +267,7 @@ function() {
         localStorage.setItem("ZSCStatus", "Open");
     }
 })
-CChangelogB.addEventListener("mouseover",
-function() {
+CChangelogB.addEventListener("mouseover", function() {
     CChangelogB.style.opacity = "1";
     CChangelogB.style.background = "none";
     CChangelogB.style.cursor = "pointer";
@@ -292,85 +278,60 @@ function() {
         CChangelogB.style.border = "1px solid #ff0000";
     }
 })
-CChangelogB.addEventListener("mouseout",
-function() {
+CChangelogB.addEventListener("mouseout", function() {
     CChangelogB.style.opacity = "0.5";
     CChangelogB.style.border = "none";
     CChangelogB.style.background = "rgb(15, 15, 15)";
 })
 
-TwitterB.addEventListener("click",
-function() {
-
-    window.open("https://twitter.com/Ph4nt0mZStudios");
+TwitterB.addEventListener("click", function() {
+    window.open("https://twitter.com/quwuesadillas");
 })
-TwitterB.addEventListener("mouseover",
-function() {
-
+TwitterB.addEventListener("mouseover", function() {
     TwitterB.style.width = "110%";
     TwitterB.style.marginLeft = "-5%";
     TwitterB.style.cursor = "pointer";
 })
-TwitterB.addEventListener("mouseout",
-function() {
-    
+TwitterB.addEventListener("mouseout", function() {
     TwitterB.style.width = "100%";
     TwitterB.style.marginLeft = "0%";
 })
 
-YTB.addEventListener("click",
-function() {
-
-    window.open("https://youtube.com/@Ph4nt0mZStudios");
+YTB.addEventListener("click", function() {
+    window.open("https://youtube.com/@quwuesadillas");
 })
-YTB.addEventListener("mouseover",
-function() {
-
+YTB.addEventListener("mouseover", function() {
     YTB.style.width = "110%";
     YTB.style.marginLeft = "-5%";
     YTB.style.cursor = "pointer";
 })
-YTB.addEventListener("mouseout",
-function() {
-    
+YTB.addEventListener("mouseout", function() {
     YTB.style.width = "100%";
     YTB.style.marginLeft = "0%";
 })
 
-TwitchB.addEventListener("click",
-function() {
-
-    window.open("https://twitch.tv/Z4ckStudios");
+TwitchB.addEventListener("click", function() {
+    window.open("https://twitch.tv/quwuesadillas");
 })
-TwitchB.addEventListener("mouseover",
-function() {
-
+TwitchB.addEventListener("mouseover", function() {
     TwitchB.style.width = "110%";
     TwitchB.style.marginLeft = "-5%";
     TwitchB.style.cursor = "pointer";
 })
-TwitchB.addEventListener("mouseout",
-function() {
-    
+TwitchB.addEventListener("mouseout", function() {
     TwitchB.style.width = "100%";
     TwitchB.style.marginLeft = "0%";
 })
 
-DiscordB.addEventListener("click",
-function() {
-
-    window.open("https://discord.gg/37uZ7ty9qW");
+DiscordB.addEventListener("click", function() {
+    window.open("https://server.nodefoxstudios.com");
 })
-DiscordB.addEventListener("mouseover",
-function() {
-
+DiscordB.addEventListener("mouseover", function() {
     DiscordB.style.width = "110%";
     DiscordB.style.marginLeft = "-5%";
     DiscordB.style.cursor = "pointer";
 })
-DiscordB.addEventListener("mouseout",
-function() {
-    
+DiscordB.addEventListener("mouseout", function() {
     DiscordB.style.width = "100%";
     DiscordB.style.marginLeft = "0%";
 })

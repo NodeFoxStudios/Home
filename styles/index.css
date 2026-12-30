@@ -23,7 +23,7 @@ body {
     height: 42.5%;
     padding: 25px;
     border-radius: 10px;
-    background: rgb(20, 20, 20);
+    background: #101010a0;
 
     transition: all;
     transition-duration: 0.5s;
@@ -84,7 +84,7 @@ body {
 #TitleUnderline {
     position: relative;
     margin-top: 3.25vw;
-    border-bottom: 2px solid rgb(75, 75, 75);
+    border-bottom: 2px solid #5a398b;
 }
 #ZSChangelog {
     position: absolute;
@@ -92,7 +92,7 @@ body {
     right: 0vw;
     margin-right: 5px;
     margin-bottom: 5px;
-    background: rgb(20, 20, 20);
+    background: #101010a0;
     text-wrap: wrap;
     overflow: scroll;
     overflow-x: hidden;
@@ -100,7 +100,7 @@ body {
     width: 20%;
     height: 60%;
     padding: 25px;
-    color: #00ff00;
+    color: #8b58d7;
     line-height: 40px;
     text-align: center;
     border-radius: 10px;
@@ -180,18 +180,12 @@ body {
 #DockButtons, #VisualDocks {
     display: none;
 }
-#Z4ckStudiosLED, #PHLightenBackground {
+#Z4ckStudiosLED {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 100vw;
-    height: 100vh;
-}
-#PHLightenBackground {
-    background: white;
-    display: inline;
-    opacity: 0.025;
 }
 #wrapper {
     display: inline;
@@ -207,7 +201,7 @@ body {
     margin-top: 5%;
     width: 100vw;
     border-bottom:
-    1px solid #00ff00;
+    1px solid #8b58d7;
 }
 #C1 {
     color: white;

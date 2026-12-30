@@ -51,6 +51,7 @@ body {
 }
 #PN {
     color: #ffffff;
+    width: max-content;
 }
 #ProjectStatusE, #ProjectStatusNE {
     font-family: monospace;
