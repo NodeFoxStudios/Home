@@ -1,34 +1,16 @@
 # Home - Overview
-<p>Link: <a href="https://z4ckstudios.com/">Click here to be redirected!</a></p>
+<p>Link: <a href="https://nodefoxstudios.com">https://nodefoxstudios.com</a></p>
 
 ### <p>Description:</p>
-<div>Hello and welcome to my personal website.</div>
-<div>Here I promote links to my social media or servers and I occasionally drop some lore for upcoming projects!</div>
-<div>Check out <a href="https://z4ckstudios.com/TZP">TZP</a> for more info... :3</div>
-
-
-### <p>About Me:</p>
-- <div><b>Name:</b> Zackiel Opheim</div>
-- <div><b>Personality:</b> INTJ</div>
-- <div><b>Occupation:</b> Entrepreneur</div>
+<div>Welcome to our company website!</div>
+<div>Here we promote links associated with Node Fox Studios and occasionally drop some lore for upcoming projects! Check out <a href="https://nodefoxstudios.com/Projects">Projects</a> for more info... :3</div>
 
 ### <p>Business Info:</p>
-- <div><b>Purpose:</b> Housing</div>
-- <div><b>Community Link:</b> https://discord.gg/37uZ7ty9qW</div>
+- <div><b>Community Link:</b> https://server.nodefoxstudios.com</div>
+
+#
+### <div>This is your community<br>
+we made it for you.</div>
 
 ### <p></p>
-- <div><b>Sub-Businesses:</b></div>
-<code>BFS</code>
-<code>CSS</code>
-<code>PRD</code>
-<code>DC0A</code>
-<code>CC0A</code>
-<code>SN</code>
-<code>LLP</code>
-
-# <p></p>
-### <p>Advertising:</p>
-<div>A small business hosted by a self-published game developer/author.</div>
-
-### <p></p>
-<img width="25%" src="/assets/images/Z4ckStudiosLogo.png"></img>
+<img width="25%" src="/assets/images/NFSLogo.png"></img>
